@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OwnerTrace 3D business website</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0A0A0A;
+      color: #F5F0EB;
+      overflow-x: hidden;
+    }
+    #three-bg {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .page-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(10,10,10,0.7);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .nav-logo {
+      font-size: 20px; font-weight: 800; letter-spacing: -0.5px;
+      color: #F5F0EB;
+    }
+    .nav-logo span { color: #00E5CC; }
+    .nav-cta {
+      padding: 10px 24px;
+      background: #00E5CC;
+      color: #0A0A0A;
+      font-weight: 600;
+      font-size: 14px;
+      border: none; border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .nav-cta:hover { background: #00ffdd; box-shadow: 0 0 24px rgba(0,229,204,0.3); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 140px 48px 80px;
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      gap: 40px;
+    }
+    .hero-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: rgba(0,229,204,0.08);
+      border: 1px solid rgba(0,229,204,0.2);
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #00E5CC;
+      margin-bottom: 32px;
+      width: fit-content;
+    }
+    .hero-badge-dot {
+      width: 6px; height: 6px;
+      background: #00E5CC;
+      border-radius: 50%;
+      animation: pulse-dot 2s infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(0,229,204,0.4); }
+      50% { opacity: 0.7; box-shadow: 0 0 0 6px rgba(0,229,204,0); }
+    }
+    .hero h1 {
+      font-size: clamp(40px, 6vw, 72px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+    }
+    .hero h1 .line-accent {
+      background: linear-gradient(135deg, #00E5CC, #00b8a3);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: 18px;
+      line-height: 1.7;
+      color: #9A9A9A;
+      max-width: 560px;
+      margin-bottom: 16px;
+    }
+    .hero-sub strong { color: #F5F0EB; font-weight: 600; }
+    .hero-price-line {
+      font-size: 15px;
+      color: #00E5CC;
+      font-weight: 600;
+      margin-bottom: 40px;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .btn-primary {
+      padding: 16px 36px;
+      background: #00E5CC;
+      color: #0A0A0A;
+      font-weight: 700;
+      font-size: 15px;
+      border: none; border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s;
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-primary:hover { background: #00ffdd; box-shadow: 0 0 32px rgba(0,229,204,0.3); transform: translateY(-1px); }
+    .btn-secondary {
+      padding: 16px 36px;
+      background: transparent;
+      color: #F5F0EB;
+      font-weight: 600;
+      font-size: 15px;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s;
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-secondary:hover { border-color: rgba(255,255,255,0.35); background: rgba(255,255,255,0.04); }
+    .btn-note {
+      font-size: 13px;
+      color: #5A5A5A;
+      margin-top: 4px;
+    }
+
+    /* LIVE TERMINAL */
+    .hero-terminal {
+      flex: 1;
+      min-width: 340px;
+      max-width: 480px;
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      overflow: hidden;
+      font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
+      backdrop-filter: blur(12px);
+      transition: box-shadow 0.6s ease;
+    }
+    .hero-terminal.pulse-glow {
+      box-shadow: 0 0 40px rgba(0,229,204,0.12), 0 0 80px rgba(0,229,204,0.05);
+    }
+    .terminal-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 20px;
+      background: rgba(255,255,255,0.04);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .terminal-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+    }
+    .terminal-dot.red { background: #ff5f57; }
+    .terminal-dot.yellow { background: #ffbd2e; }
+    .terminal-dot.green { background: #28c840; }
+    .terminal-title {
+      flex: 1;
+      text-align: center;
+      font-size: 12px;
+      color: #5A5A5A;
+      font-weight: 500;
+    }
+    .terminal-body {
+      padding: 20px;
+      min-height: 300px;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+    .term-line {
+      opacity: 0;
+      transform: translateY(6px);
+      animation: termFadeIn 0.4s forwards;
+    }
+    .term-prompt {
+      color: #00E5CC;
+    }
+    .term-cmd {
+      color: #F5F0EB;
+      font-weight: 500;
+    }
+    .term-comment {
+      color: #3A3A3A;
+    }
+    .term-dim {
+      color: #5A5A5A;
+    }
+    .term-success {
+      color: #28c840;
+    }
+    .term-highlight {
+      color: #00E5CC;
+      font-weight: 600;
+    }
+    .term-warn {
+      color: #ffbd2e;
+    }
+    .term-stat-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 4px;
+    }
+    .term-cursor {
+      display: inline-block;
+      width: 8px;
+      height: 15px;
+      background: #00E5CC;
+      margin-left: 4px;
+      vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    @keyframes termFadeIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .terminal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .terminal-status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: #28c840;
+      font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
+    }
+    .terminal-status-dot {
+      width: 6px; height: 6px;
+      background: #28c840;
+      border-radius: 50%;
+      animation: pulse-dot 2s infinite;
+    }
+    .terminal-counter {
+      font-size: 11px;
+      color: #3A3A3A;
+      font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
+    }
+    @media (max-width: 900px) {
+      .hero-terminal { min-width: auto; max-width: 100%; }
+    }
+
+    /* STATS BAR */
+    .stats-bar {
+      display: flex;
+      gap: 2px;
+      max-width: 1200px;
+      margin: 0 auto 0;
+      padding: 0 48px 100px;
+    }
+    .stat-card {
+      flex: 1;
+      padding: 40px 32px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      text-align: center;
+    }
+    .stat-card:first-child { border-radius: 16px 0 0 16px; }
+    .stat-card:last-child { border-radius: 0 16px 16px 0; }
+    .stat-number {
+      font-size: 42px;
+      font-weight: 800;
+      color: #00E5CC;
+      letter-spacing: -1px;
+    }
+    .stat-label {
+      font-size: 14px;
+      color: #6A6A6A;
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    /* SECTIONS */
+    section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 100px 48px;
+    }
+    .section-tag {
+      font-size: 13px;
+      font-weight: 600;
+      color: #00E5CC;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .section-desc {
+      font-size: 17px;
+      color: #7A7A7A;
+      line-height: 1.7;
+      max-width: 600px;
+    }
+
+    /* PAIN POINTS */
+    .pain-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 56px;
+    }
+    .pain-card {
+      padding: 36px;
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .pain-card:hover { border-color: rgba(255,100,100,0.15); background: rgba(255,255,255,0.035); transform: translateY(-4px); }
+    .pain-icon {
+      font-size: 28px;
+      margin-bottom: 18px;
+      display: block;
+    }
+    .pain-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -0.3px;
+    }
+    .pain-card p {
+      font-size: 15px;
+      color: #7A7A7A;
+      line-height: 1.65;
+    }
+
+    /* STEPS */
+    .steps-section { position: relative; }
+    .steps-wrapper {
+      display: flex;
+      gap: 60px;
+      margin-top: 56px;
+      align-items: flex-start;
+    }
+    .steps-left { flex: 1; }
+    .step {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 48px;
+      align-items: flex-start;
+    }
+    .step-num {
+      font-size: 48px;
+      font-weight: 900;
+      color: rgba(0,229,204,0.12);
+      line-height: 1;
+      flex-shrink: 0;
+      letter-spacing: -2px;
+    }
+    .step h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.3px;
+    }
+    .step p {
+      font-size: 15px;
+      color: #7A7A7A;
+      line-height: 1.6;
+    }
+    .csv-preview {
+      flex: 1;
+      min-width: 360px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .csv-header {
+      padding: 16px 24px;
+      background: rgba(255,255,255,0.04);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .csv-filename {
+      font-size: 13px;
+      font-weight: 600;
+      color: #9A9A9A;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+    }
+    .csv-badge {
+      font-size: 11px;
+      padding: 3px 10px;
+      background: rgba(0,229,204,0.1);
+      color: #00E5CC;
+      border-radius: 100px;
+      font-weight: 600;
+    }
+    .csv-body { padding: 24px; }
+    .csv-group { margin-bottom: 24px; }
+    .csv-group:last-child { margin-bottom: 0; }
+    .csv-group-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #5A5A5A;
+      margin-bottom: 12px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .csv-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: rgba(255,255,255,0.02);
+      border-radius: 8px;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+    .csv-row .number { color: #F5F0EB; font-weight: 500; font-family: 'SF Mono', 'Fira Code', monospace; font-size: 13px; }
+    .csv-row .type { color: #5A5A5A; font-size: 12px; }
+    .csv-row .carrier { color: #00E5CC; font-size: 12px; font-weight: 500; }
+    .csv-email {
+      padding: 8px 16px;
+      font-size: 13px;
+      color: #9A9A9A;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      background: rgba(255,255,255,0.02);
+      border-radius: 8px;
+      margin-bottom: 6px;
+    }
+    .csv-total {
+      padding: 20px 24px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .csv-total-label { font-size: 13px; color: #5A5A5A; }
+    .csv-total-price { font-size: 28px; font-weight: 800; color: #00E5CC; }
+
+    /* FEATURES */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 56px;
+    }
+    .feature-card {
+      padding: 36px;
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .feature-card:hover { border-color: rgba(0,229,204,0.2); background: rgba(255,255,255,0.04); transform: translateY(-4px); }
+    .feature-icon {
+      font-size: 26px;
+      margin-bottom: 18px;
+      display: block;
+    }
+    .feature-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -0.3px;
+    }
+    .feature-card p {
+      font-size: 14px;
+      color: #7A7A7A;
+      line-height: 1.65;
+    }
+
+    /* COMPARISON */
+    .comparison-table {
+      margin-top: 56px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .comp-row {
+      display: grid;
+      grid-template-columns: 2fr 1.5fr 1.5fr;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .comp-row:last-child { border-bottom: none; }
+    .comp-cell {
+      padding: 18px 28px;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .comp-header {
+      background: rgba(255,255,255,0.04);
+    }
+    .comp-header .comp-cell {
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #6A6A6A;
+    }
+    .comp-header .comp-cell:last-child { color: #00E5CC; }
+    .comp-feature { color: #9A9A9A; font-weight: 500; }
+    .comp-old { color: #6A6A6A; }
+    .comp-old .x { color: #ff5555; font-weight: 700; font-size: 16px; }
+    .comp-new { background: rgba(0,229,204,0.03); }
+    .comp-new .check { color: #00E5CC; font-weight: 700; font-size: 16px; }
+    .comp-new-val { color: #F5F0EB; font-weight: 600; }
+
+    /* FAQ */
+    .faq-list { margin-top: 56px; max-width: 800px; }
+    .faq-item {
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .faq-q {
+      width: 100%;
+      padding: 24px 0;
+      background: none; border: none;
+      color: #F5F0EB;
+      font-size: 16px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Inter', sans-serif;
+      transition: color 0.3s;
+    }
+    .faq-q:hover { color: #00E5CC; }
+    .faq-arrow {
+      font-size: 18px;
+      transition: transform 0.3s;
+      color: #5A5A5A;
+      flex-shrink: 0;
+      margin-left: 16px;
+    }
+    .faq-item.open .faq-arrow { transform: rotate(45deg); color: #00E5CC; }
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s;
+    }
+    .faq-item.open .faq-a { max-height: 300px; }
+    .faq-a p {
+      padding-bottom: 24px;
+      font-size: 15px;
+      color: #7A7A7A;
+      line-height: 1.7;
+    }
+
+    /* FINAL CTA */
+    .final-cta {
+      text-align: center;
+      padding: 120px 48px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .final-cta .section-tag,
+    .final-cta .section-title,
+    .final-cta .section-desc {
+      margin-left: auto; margin-right: auto;
+    }
+    .final-cta .section-desc { text-align: center; }
+    .final-price {
+      font-size: 80px;
+      font-weight: 900;
+      color: #00E5CC;
+      letter-spacing: -3px;
+      margin: 32px 0 8px;
+    }
+    .final-price-sub {
+      font-size: 15px;
+      color: #5A5A5A;
+      margin-bottom: 40px;
+    }
+    .final-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .final-note {
+      font-size: 14px;
+      color: #4A4A4A;
+      margin-top: 20px;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding: 40px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-logo {
+      font-size: 16px;
+      font-weight: 700;
+      color: #4A4A4A;
+    }
+    .footer-logo span { color: #00E5CC; }
+    .footer-email {
+      font-size: 14px;
+      color: #4A4A4A;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-email:hover { color: #00E5CC; }
+
+    /* SOCIAL PROOF TICKER */
+    .ticker-bar {
+      border-top: 1px solid rgba(255,255,255,0.05);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      background: rgba(0,229,204,0.03);
+      overflow: hidden;
+      padding: 14px 0;
+      position: relative;
+    }
+    .ticker-bar::before,
+    .ticker-bar::after {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 80px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .ticker-bar::before { left: 0; background: linear-gradient(to right, #0A0A0A, transparent); }
+    .ticker-bar::after { right: 0; background: linear-gradient(to left, #0A0A0A, transparent); }
+    .ticker-inner {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      white-space: nowrap;
+      animation: tickerScroll 20s linear infinite;
+      width: fit-content;
+    }
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-dot {
+      width: 6px; height: 6px;
+      background: #00E5CC;
+      border-radius: 50%;
+      flex-shrink: 0;
+      animation: pulse-dot 2s infinite;
+    }
+    .ticker-text {
+      font-size: 13px;
+      color: #5A5A5A;
+      font-weight: 500;
+    }
+    .ticker-text strong {
+      color: #00E5CC;
+      font-weight: 700;
+    }
+    .ticker-sep {
+      color: rgba(255,255,255,0.1);
+      font-size: 13px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav { padding: 14px 24px; }
+      .hero { padding: 120px 24px 60px; flex-direction: column; }
+      .stats-bar { flex-direction: column; padding: 0 24px 80px; }
+      .stat-card { border-radius: 0 !important; }
+      .stat-card:first-child { border-radius: 16px 16px 0 0 !important; }
+      .stat-card:last-child { border-radius: 0 0 16px 16px !important; }
+      section { padding: 60px 24px; }
+      .pain-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr; }
+      .steps-wrapper { flex-direction: column; }
+      .csv-preview { min-width: auto; }
+      .comp-cell { padding: 12px 16px; font-size: 12px; }
+      .final-cta { padding: 80px 24px; }
+      .final-price { font-size: 56px; }
+      footer { flex-direction: column; gap: 12px; padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="three-bg"></canvas>
+
+<div class="page-content">
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Owner<span>Trace</span></div>
+    <a href="#cta" class="nav-cta">Get Started</a>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero reveal">
+    <div class="hero-text">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Live database scraping
+      </div>
+      <h1>
+        You're Wasting Hours<br>
+        <span class="line-accent">Pulling Records Manually.</span>
+      </h1>
+      <p class="hero-sub">
+        Every hour you spend manually pulling data is an hour you're not closing deals. Get <strong>3 phones + line type + carrier</strong> and <strong>3 emails</strong> per record — scraped live from public databases, delivered at scale.
+      </p>
+      <p class="hero-price-line">All for just $0.001 per record.</p>
+      <div class="hero-buttons">
+        <a href="#cta" class="btn-primary">Get Started — $299</a>
+        <a href="#faq" class="btn-secondary">Book a 15-Min Call</a>
+      </div>
+      <p class="btn-note">One-time fee. No monthly charges.</p>
+    </div>
+
+    <div class="hero-terminal">
+      <div class="terminal-bar">
+        <span class="terminal-dot red"></span>
+        <span class="terminal-dot yellow"></span>
+        <span class="terminal-dot green"></span>
+        <span class="terminal-title">ownertrace — live feed</span>
+      </div>
+      <div class="terminal-body" id="terminal-body">
+        <!-- Lines injected by JS -->
+      </div>
+      <div class="terminal-footer">
+        <div class="terminal-status">
+          <span class="terminal-status-dot"></span>
+          Scraping live
+        </div>
+        <div class="terminal-counter" id="terminal-counter">0 records</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-bar reveal">
+    <div class="stat-card">
+      <div class="stat-number">$0.001</div>
+      <div class="stat-label">Per record</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">3+3</div>
+      <div class="stat-label">Phones & emails</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">100%</div>
+      <div class="stat-label">Public sources</div>
+    </div>
+  </div>
+
+  <!-- PAIN POINTS -->
+  <section class="reveal">
+    <div class="section-tag">Sound familiar?</div>
+    <div class="section-title">The Old Way Is Bleeding You Dry</div>
+    <p class="section-desc">If you're doing skip tracing manually — or paying through the nose for a service that gives you half the story — you already know this pain.</p>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <span class="pain-icon">⏳</span>
+        <h3>Hours lost every single week.</h3>
+        <p>You sit there, record by record, copy-pasting names into lookup tools, stitching together contact info from five different tabs. 500 records takes an entire afternoon.</p>
+      </div>
+      <div class="pain-card">
+        <span class="pain-icon">💸</span>
+        <h3>You're overpaying for less data.</h3>
+        <p>Most skip trace services charge $0.10–$0.50 per record and still hand you a single phone number with zero context. No carrier. No line type. No email.</p>
+      </div>
+      <div class="pain-card">
+        <span class="pain-icon">🔁</span>
+        <h3>Dead ends kill your momentum.</h3>
+        <p>You dial the number. Disconnected. You try again. Voicemail. You had no way to know it was a prepaid VoIP burner. Now you've burned your morning chasing a ghost.</p>
+      </div>
+      <div class="pain-card">
+        <span class="pain-icon">📋</span>
+        <h3>Manual work doesn't scale.</h3>
+        <p>Your business grows, your list grows, your headache grows. Hiring someone to pull records is expensive. Training them is slow. And they still make mistakes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="steps-section reveal">
+    <div class="section-tag">The OwnerTrace way</div>
+    <div class="section-title">Upload. Get Results. Done.</div>
+    <p class="section-desc">We automatically scrape public databases and return a rich contact profile on every single record — no manual work required.</p>
+    <div class="steps-wrapper">
+      <div class="steps-left">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div>
+            <h3>Upload Your List</h3>
+            <p>Drop in your property or owner list. CSV, spreadsheet — whatever you have.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div>
+            <h3>We Scrape Public Records</h3>
+            <p>Our engine runs against public databases automatically. No human bottleneck.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div>
+            <h3>Get Rich Contact Data</h3>
+            <p>Download your enriched list with phones, line types, carriers, and emails in minutes.</p>
+          </div>
+        </div>
+      </div>
+      <div class="csv-preview">
+        <div class="csv-header">
+          <span class="csv-filename">ownertrace_output.csv — record #1</span>
+          <span class="csv-badge">LIVE SAMPLE</span>
+        </div>
+        <div class="csv-body">
+          <div class="csv-group">
+            <div class="csv-group-label">📞 Phone Numbers</div>
+            <div class="csv-row">
+              <span class="number">(832) 555-0147</span>
+              <span class="type">Wireless</span>
+              <span class="carrier">T-Mobile</span>
+            </div>
+            <div class="csv-row">
+              <span class="number">(713) 555-0293</span>
+              <span class="type">Landline</span>
+              <span class="carrier">AT&T</span>
+            </div>
+            <div class="csv-row">
+              <span class="number">(281) 555-0381</span>
+              <span class="type">VoIP</span>
+              <span class="carrier">Google Voice</span>
+            </div>
+          </div>
+          <div class="csv-group">
+            <div class="csv-group-label">✉️ Email Addresses</div>
+            <div class="csv-email">john.doe@gmail.com</div>
+            <div class="csv-email">jdoe82@yahoo.com</div>
+            <div class="csv-email">johndoe@outlook.com</div>
+          </div>
+        </div>
+        <div class="csv-total">
+          <span class="csv-total-label">Total cost for this record</span>
+          <span class="csv-total-price">$0.001</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="reveal">
+    <div class="section-tag">Why OwnerTrace</div>
+    <div class="section-title">Built For People Who<br>Value Their Time</div>
+    <p class="section-desc">Real estate investors, wholesalers, property managers, and collectors — anyone who needs contact data fast, rich, and cheap.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="feature-icon">⚡</span>
+        <h3>Instant at Any Scale</h3>
+        <p>Run 100 records or 100,000 — the engine doesn't slow down. What took your team days now happens while you sleep.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🔍</span>
+        <h3>Know Before You Dial</h3>
+        <p>Every phone comes with its line type (wireless, landline, VoIP) and carrier. Skip the dead VoIP lines. Focus on real contacts.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📧</span>
+        <h3>3 Emails Per Owner</h3>
+        <p>Most people check multiple inboxes. We give you up to 3 emails so you can reach them where they actually read.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🏛️</span>
+        <h3>100% Public Sources</h3>
+        <p>We scrape publicly available databases — the same records anyone can access, just without the hours of manual work.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">💰</span>
+        <h3>One-Tenth of a Cent</h3>
+        <p>$0.001 per record. Not $0.10. Not $0.50. At scale, that's the difference between a few dollars and thousands.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🚫</span>
+        <h3>No More Manual Work</h3>
+        <p>Your time is worth more than data entry. Stop copy-pasting. Stop tab-switching. Stop paying someone hourly to do what we do automatically.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARISON -->
+  <section class="reveal">
+    <div class="section-tag">Side by side</div>
+    <div class="section-title">The Competition vs. OwnerTrace</div>
+    <div class="comparison-table">
+      <div class="comp-row comp-header">
+        <div class="comp-cell">Feature</div>
+        <div class="comp-cell">Typical Services</div>
+        <div class="comp-cell">OwnerTrace</div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-cell comp-feature">Cost per record</div>
+        <div class="comp-cell comp-old"><span class="x">✗</span> $0.10 – $0.50</div>
+        <div class="comp-cell comp-new"><span class="check">✓</span> <span class="comp-new-val">$0.001</span></div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-cell comp-feature">Phone numbers</div>
+        <div class="comp-cell comp-old"><span class="x">✗</span> 1 (maybe)</div>
+        <div class="comp-cell comp-new"><span class="check">✓</span> <span class="comp-new-val">Up to 3</span></div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-cell comp-feature">Line type</div>
+        <div class="comp-cell comp-old"><span class="x">✗</span> Rarely</div>
+        <div class="comp-cell comp-new"><span class="check">✓</span> <span class="comp-new-val">Every record</span></div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-cell comp-feature">Carrier info</div>
+        <div class="comp-cell comp-old"><span class="x">✗</span> Almost never</div>
+        <div class="comp-cell comp-new"><span class="check">✓</span> <span class="comp-new-val">Every record</span></div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-cell comp-feature">Email addresses</div>
+        <div class="comp-cell comp-old"><span class="x">✗</span> 0 – 1</div>
+        <div class="comp-cell comp-new"><span class="check">✓</span> <span class="comp-new-val">Up to 3</span></div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-cell comp-feature">Manual work required</div>
+        <div class="comp-cell comp-old"><span class="x">✗</span> Hours per batch</div>
+        <div class="comp-cell comp-new"><span class="check">✓</span> <span class="comp-new-val">Zero</span></div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-cell comp-feature">Scales with your business</div>
+        <div class="comp-cell comp-old"><span class="x">✗</span> Costly</div>
+        <div class="comp-cell comp-new"><span class="check">✓</span> <span class="comp-new-val">Fractions of a penny</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="reveal">
+    <div class="section-tag">Got questions?</div>
+    <div class="section-title">Straight Answers.</div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q">How fast do I get results? <span class="faq-arrow">+</span></button>
+        <div class="faq-a"><p>Most batches are returned within minutes. Larger lists may take a bit longer depending on volume, but you're never waiting days — we process automatically, not manually.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How do I actually receive my results? <span class="faq-arrow">+</span></button>
+        <div class="faq-a"><p>Once your batch is processed, the enriched data appears directly in your OwnerTrace dashboard — no inbox hunting, no file requests. Every record shows up clean and ready to work with.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What happens to my uploaded data? <span class="faq-arrow">+</span></button>
+        <div class="faq-a"><p>Your data is yours, full stop. Lists you upload are never sold, shared, or used for anything other than running your specific batch. We don't retain your records after processing.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What file format do I upload and receive? <span class="faq-arrow">+</span></button>
+        <div class="faq-a"><p>Upload a CSV file with your owner/property list. You'll get back an enriched CSV with phone numbers, line types, carriers, and email addresses appended to each row.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Is there a minimum order size? <span class="faq-arrow">+</span></button>
+        <div class="faq-a"><p>No minimum. Whether you have 10 records or 10,000, we'll run them. You only pay $0.001 per record processed — nothing more.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What if a record returns no data? <span class="faq-arrow">+</span></button>
+        <div class="faq-a"><p>If we can't find contact information for a record, you won't be charged for that record. You only pay for results.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What does the one-time setup fee cover? <span class="faq-arrow">+</span></button>
+        <div class="faq-a"><p>The $299 setup fee gets your account configured, your pipeline connected, and your first batch tested end-to-end. After that, there are zero monthly charges — just $0.001 per record, forever.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What do I need to get started? <span class="faq-arrow">+</span></button>
+        <div class="faq-a"><p>You'll need an active subscription to a compatible platform (starting at $29/mo) and an API key to connect it to OwnerTrace. Even with that subscription factored in, your effective cost per record stays at $0.001 — we walk you through the full setup during onboarding.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <div class="final-cta reveal" id="cta">
+    <div class="section-tag">Ready to stop wasting time?</div>
+    <div class="section-title">Turn Hours Into Seconds.<br>Thousands Into Pennies.</div>
+    <p class="section-desc">Every hour you spend manually pulling records is an hour you could've spent closing deals. OwnerTrace gives you back your time — and your money.</p>
+    <div class="final-price">$0.001</div>
+    <p class="final-price-sub">3 phones · line types · carriers · 3 emails</p>
+    <div class="final-buttons">
+      <a href="#" class="btn-primary">Get Started — $299</a>
+      <a href="#" class="btn-secondary">Book a 15-Min Call</a>
+    </div>
+    <p class="final-note">Then just $0.001 per record — forever. Pay only for results.</p>
+  </div>
+
+  <!-- SOCIAL PROOF TICKER -->
+  <div class="ticker-bar">
+    <div class="ticker-inner">
+      <span class="ticker-dot"></span>
+      <span class="ticker-text"><strong id="ticker-count">2,847</strong> records processed today</span>
+      <span class="ticker-sep">·</span>
+      <span class="ticker-text"><strong>$0.001</strong> per record</span>
+      <span class="ticker-sep">·</span>
+      <span class="ticker-text">Live scraping active</span>
+      <span class="ticker-dot"></span>
+      <span class="ticker-text"><strong id="ticker-count-2">2,847</strong> records processed today</span>
+      <span class="ticker-sep">·</span>
+      <span class="ticker-text"><strong>$0.001</strong> per record</span>
+      <span class="ticker-sep">·</span>
+      <span class="ticker-text">Live scraping active</span>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Owner<span>Trace</span></div>
+    <a href="mailto:contact@ownertrace.homes" class="footer-email">contact@ownertrace.homes</a>
+  </footer>
+
+</div>
+
+<script type="module" src="/scene.js"></script>
+
+</body>
+</html>
